@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Version de démonstration : ne pas indexer -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Modèle de fiche événement : dupliquer ce fichier pour chaque concert ou spectacle, puis remplacer les textes entre crochets -->
+  <title>[Nom de l'événement] — Agenda — TRADI-SHOW FRANCE</title>
+  <meta name="description" content="[Présentation courte de l'événement : date, lieu, artistes à l'affiche et billetterie.]">
+  <meta name="theme-color" content="#1b1c5e">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="TRADI-SHOW FRANCE">
+  <meta property="og:title" content="[Nom de l'événement] — TRADI-SHOW FRANCE">
+  <meta property="og:image" content="https://www.tradi-show-france.fr/assets/img/festival.jpg">
+
+  <link rel="icon" type="image/png" href="assets/img/logo-tradi-show-france.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-tradi-show-france.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..900&display=swap" rel="stylesheet">
+  <!-- La flèche « → » ne fait pas partie du jeu de caractères par défaut : elle est chargée à part -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&text=%E2%86%92&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- En-tête -->
+  <div class="tricolor" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="TRADI-SHOW FRANCE — accueil">
+        <img class="brand__logo" src="assets/img/logo-tradi-show-france.png" alt="" width="84" height="84">
+        <span class="brand__text">
+          <span class="brand__name">TRADI-SHOW</span>
+          <span class="brand__sub">FRANCE</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#association">L'Association</a></li>
+          <li><a class="nav__link" href="index.html#agenda" aria-current="true">Agenda</a></li>
+          <li><a class="nav__link" href="index.html#artistes">Artistes</a></li>
+          <li><a class="nav__link" href="index.html#galerie">Galerie</a></li>
+          <li><a class="nav__link" href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--gold" href="index.html#soutenir">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+          Faire un don
+        </a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="kente" aria-hidden="true"></div>
+
+  <main id="contenu">
+
+    <!-- Présentation de l'événement -->
+    <section class="event-hero" aria-labelledby="titre-evenement">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <ol>
+            <li><a href="index.html">Accueil</a></li><li><a href="index.html#agenda">Agenda</a></li><li aria-current="page">[Nom de l'événement]</li>
+          </ol>
+        </nav>
+
+        <div class="event-hero__inner">
+          <figure class="poster">
+            <img src="assets/img/festival.jpg" alt="Affiche de l'événement" width="1200" height="800" fetchpriority="high">
+            <figcaption class="photo-label">Affiche officielle de l'événement</figcaption>
+          </figure>
+
+          <div class="event-hero__content">
+            <p class="event-hero__badges">
+              <span class="badge badge--glass">Concert</span>
+              <span class="badge badge--open badge--wide">Billetterie ouverte</span>
+            </p>
+
+            <h1 class="event-hero__title display" id="titre-evenement">[Nom de <span>l'événement]</span></h1>
+
+            <dl class="facts">
+              <div class="fact">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                <div><dt>Date</dt><dd>[Jour JJ mois AAAA]</dd></div>
+              </div>
+              <div class="fact">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <div><dt>Horaires</dt><dd>Portes [HH:MM] · Show [HH:MM]</dd></div>
+              </div>
+              <div class="fact">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>
+                <div><dt>Lieu</dt><dd>[Salle], [Ville]</dd></div>
+              </div>
+              <div class="fact">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/></svg>
+                <div><dt>Tarifs</dt><dd>À partir de [Prix] €</dd></div>
+              </div>
+            </dl>
+
+            <div class="event-hero__actions">
+              <!-- À compléter : lien de la billetterie externe de l'association -->
+              <a class="btn btn--lg btn--gold" href="#tarifs">Acheter un billet</a>
+              <!-- À compléter : date et heure dans data-debut / data-fin (format AAAA-MM-JJTHH:MM) pour générer le fichier d'agenda -->
+              <a class="btn btn--lg btn--outline-light" href="#" data-agenda data-titre="[Nom de l'événement]" data-lieu="[Salle], [Ville]" data-debut="" data-fin="">Ajouter à mon agenda</a>
+            </div>
+            <p class="event-hero__note">Vous serez redirigé vers la plateforme de billetterie sécurisée de l'association.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programme et tarifs -->
+    <section class="section section--tight program-section" aria-labelledby="titre-programme">
+      <div class="container program">
+        <div>
+          <p class="eyebrow">Le programme</p>
+          <h2 class="h2 program__title display" id="titre-programme">Une soirée en trois temps</h2>
+          <p class="lead">[Présentation de l'événement : l'esprit de la soirée, les artistes, ce qui attend le public.]</p>
+
+          <ol class="timeline">
+            <li>
+              <p class="timeline__time display">[HH:MM]</p>
+              <h3 class="timeline__title">Ouverture des portes</h3>
+              <p class="timeline__text">Accueil du public, ambiance musicale.</p>
+            </li>
+            <li>
+              <p class="timeline__time display">[HH:MM]</p>
+              <h3 class="timeline__title">Première partie</h3>
+              <p class="timeline__text">[Artiste ou formation en ouverture]</p>
+            </li>
+            <li>
+              <p class="timeline__time display">[HH:MM]</p>
+              <h3 class="timeline__title">Concert principal</h3>
+              <p class="timeline__text">[Tête d'affiche]</p>
+            </li>
+          </ol>
+        </div>
+
+        <aside id="tarifs" aria-label="Tarifs et accès">
+          <div class="price-card">
+            <h2 class="price-card__title">Tarifs</h2>
+            <ul class="prices">
+              <li class="price"><span>[Catégorie 1]</span><span class="price__amount display">[Prix] €</span></li>
+              <li class="price"><span>[Catégorie 2]</span><span class="price__amount display">[Prix] €</span></li>
+            </ul>
+            <!-- À compléter : lien de la billetterie externe de l'association -->
+            <a class="btn btn--indigo btn--block" href="#" rel="noopener">Réserver ma place</a>
+          </div>
+
+          <div class="map-card">
+            <!-- À compléter : remplacer ce fond quadrillé par la carte (balise <iframe>) une fois l'adresse connue -->
+            <div class="map-card__map"><span class="photo-label">Plan d'accès</span></div>
+            <div class="map-card__body">
+              <p class="map-card__name">[Salle]</p>
+              <p class="map-card__address">[Adresse complète de la salle]</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- À l'affiche -->
+    <section class="lineup" aria-labelledby="titre-affiche">
+      <div class="container">
+        <h2 class="lineup__title display" id="titre-affiche">À l'affiche</h2>
+
+        <div class="cards-3">
+          <!-- À compléter : photo (balise <img> dans .performer__avatar), nom et chaîne YouTube de chaque artiste -->
+          <article class="performer">
+            <div class="performer__avatar"></div>
+            <div>
+              <h3 class="performer__name">[Nom de l'artiste]</h3>
+              <a class="btn btn--sm btn--gold" href="#" rel="noopener">Sa chaîne YouTube
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="performer">
+            <div class="performer__avatar"></div>
+            <div>
+              <h3 class="performer__name">[Nom de l'artiste]</h3>
+              <a class="btn btn--sm btn--gold" href="#" rel="noopener">Sa chaîne YouTube
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="performer">
+            <div class="performer__avatar"></div>
+            <div>
+              <h3 class="performer__name">[Nom de l'artiste]</h3>
+              <a class="btn btn--sm btn--gold" href="#" rel="noopener">Sa chaîne YouTube
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archives -->
+    <section class="section section--tight archives" aria-labelledby="titre-archives">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Archives</p>
+            <h2 class="h2 display" id="titre-archives">Événements passés</h2>
+          </div>
+          <!-- À compléter : page « Archives » complète -->
+          <a class="link-arrow" href="index.html#agenda">Toutes les archives →</a>
+        </div>
+
+        <div class="cards-3">
+          <article class="archive">
+            <figure class="archive__photo">
+              <img src="assets/img/danse-scene.jpg" alt="" width="1400" height="788" loading="lazy">
+              <figcaption class="photo-label">Photos de l'événement</figcaption>
+            </figure>
+            <p class="archive__meta">[Date] · [Ville]</p>
+            <h3 class="archive__title"><a href="#">[Nom de l'événement]</a></h3>
+          </article>
+          <article class="archive">
+            <figure class="archive__photo">
+              <img src="assets/img/festival.jpg" alt="" width="1200" height="800" loading="lazy">
+              <figcaption class="photo-label">Photos de l'événement</figcaption>
+            </figure>
+            <p class="archive__meta">[Date] · [Ville]</p>
+            <h3 class="archive__title"><a href="#">[Nom de l'événement]</a></h3>
+          </article>
+          <article class="archive">
+            <figure class="archive__photo">
+              <img src="assets/img/djembe.jpg" alt="" width="1200" height="800" loading="lazy">
+              <figcaption class="photo-label">Photos de l'événement</figcaption>
+            </figure>
+            <p class="archive__meta">[Date] · [Ville]</p>
+            <h3 class="archive__title"><a href="#">[Nom de l'événement]</a></h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="kente" aria-hidden="true"></div>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer__mini">
+      <p>© TRADI-SHOW FRANCE · Association loi 1901 · RNA W941021804</p>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="mentions-legales.html#donnees-personnelles">Confidentialité</a></li>
+        <li><a href="mentions-legales.html#cookies" data-cookies-ouvrir>Cookies</a></li>
+      </ul>
+    </div>
+    <div class="tricolor" aria-hidden="true"></div>
+  </footer>
+
+  <!-- Bandeau de consentement aux cookies -->
+  <section class="cookie" id="bandeau-cookies" aria-label="Gestion des cookies" hidden>
+    <p>Nous utilisons des cookies pour mesurer l'audience et améliorer votre visite. <a href="mentions-legales.html#cookies">En savoir plus</a></p>
+    <div class="cookie__options" hidden>
+      <label class="cookie__option">
+        <input type="checkbox" checked disabled>
+        <span><strong>Cookies nécessaires</strong>Indispensables au fonctionnement du site.</span>
+      </label>
+      <label class="cookie__option">
+        <input type="checkbox" data-cookies-mesure>
+        <span><strong>Mesure d'audience</strong>Statistiques de fréquentation anonymes.</span>
+      </label>
+    </div>
+    <div class="cookie__actions">
+      <button class="btn btn--soft" type="button" data-cookies-personnaliser>Personnaliser</button>
+      <button class="btn btn--indigo" type="button" data-cookies-accepter>Tout accepter</button>
+    </div>
+  </section>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
