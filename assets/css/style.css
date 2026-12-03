@@ -10,6 +10,7 @@
    06. L'association               12. Pied de page
    13. Fiche événement             14. Mentions légales
    15. Bandeau cookies             16. Adaptations tablette & mobile
+   14 bis. Page agenda (page ajoutée après la maquette)
 
    Note : les quelques valeurs décimales (ex. 27.45px, 112.4px, 96.37px) sont
    volontaires. Elles calent le rendu au pixel près sur la maquette validée.
@@ -104,6 +105,10 @@ button, input, select, textarea {
 :focus-visible {
   outline: 3px solid var(--sky);
   outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .visually-hidden {
@@ -1909,6 +1914,90 @@ button, input, select, textarea {
   color: var(--indigo);
 }
 
+/* 14 bis. Page agenda
+   ========================================================================== */
+.agenda-list {
+  padding: 72px 0 96px;
+  background: var(--soft);
+}
+
+.agenda-list .h2 {
+  font-size: 48px;
+}
+
+.agenda-list .section-head {
+  margin-bottom: 32px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.filter {
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--field-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--indigo);
+  background: var(--indigo);
+  color: #fff;
+}
+
+.filters__count {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.month + .month {
+  margin-top: 40px;
+}
+
+.month__title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 26px;
+  color: var(--navy);
+}
+
+.month__title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--field-line);
+}
+
+.agenda__empty {
+  padding: 28px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* 15. Bandeau cookies
    ========================================================================== */
 .cookie {
@@ -2630,6 +2719,74 @@ button, input, select, textarea {
     right: 12px;
     bottom: 12px;
     width: auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  .agenda-list {
+    padding: 56px 0 72px;
+  }
+}
+
+@media (max-width: 760px) {
+  .agenda-list {
+    padding: 32px 0;
+    background: #fff;
+  }
+
+  .agenda-list .h2 {
+    font-size: 38px;
+  }
+
+  .agenda-list .section-head {
+    margin-bottom: 20px;
+  }
+
+  .filters {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .filter {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .filters__count {
+    width: 100%;
+    margin: 4px 0 0;
+    font-size: 13px;
+  }
+
+  .month + .month {
+    margin-top: 28px;
+  }
+
+  .month__title {
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  /* Sur la page agenda, les cartes mobiles affichent aussi le type et le lieu */
+  .agenda-list .event__type {
+    display: block;
+    font-size: 10px;
+  }
+
+  .agenda-list .event__title {
+    line-height: 1.2;
+  }
+
+  .agenda-list .event__meta,
+  .agenda-list .agenda__note {
+    line-height: 1.45;
+  }
+
+  .agenda__empty {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
   }
 }
 

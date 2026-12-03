@@ -4,6 +4,7 @@
    2. Bandeau de consentement aux cookies
    3. Formulaire de contact
    4. Bouton « Ajouter à mon agenda »
+   5. Page agenda : filtre par type
    ========================================================================== */
 (function () {
   'use strict';
@@ -268,4 +269,45 @@
     download.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
+
+  /* 5. Page agenda : filtre des rendez-vous par type
+     ------------------------------------------------------------------------ */
+  var filterBar = document.querySelector('[data-filtres]');
+
+  if (filterBar) {
+    var filterButtons = filterBar.querySelectorAll('[data-filtre]');
+    var filterCount = filterBar.querySelector('[data-compteur]');
+    var listedEvents = document.querySelectorAll('.agenda-list [data-type]');
+    var months = document.querySelectorAll('.agenda-list .month');
+    var emptyMessage = document.querySelector('.agenda__empty');
+
+    var applyFilter = function (type) {
+      var visible = 0;
+
+      listedEvents.forEach(function (item) {
+        var show = type === 'tous' || item.dataset.type === type;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      months.forEach(function (month) {
+        month.hidden = !month.querySelector('[data-type]:not([hidden])');
+      });
+
+      filterButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.filtre === type));
+      });
+
+      filterCount.textContent = visible + ' rendez-vous à venir';
+      if (emptyMessage) emptyMessage.hidden = visible > 0;
+    };
+
+    filterBar.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-filtre]');
+      if (button) applyFilter(button.dataset.filtre);
+    });
+
+    filterBar.hidden = false;
+    applyFilter('tous');
+  }
 })();
