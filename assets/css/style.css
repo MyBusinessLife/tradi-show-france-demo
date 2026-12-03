@@ -10,7 +10,7 @@
    06. L'association               12. Pied de page
    13. Fiche événement             14. Mentions légales
    15. Bandeau cookies             16. Adaptations tablette & mobile
-   14 bis. Page agenda (page ajoutée après la maquette)
+   14 bis. Page agenda · 14 ter. Page artistes (pages ajoutées après la maquette)
 
    Note : les quelques valeurs décimales (ex. 27.45px, 112.4px, 96.37px) sont
    volontaires. Elles calent le rendu au pixel près sur la maquette validée.
@@ -1998,6 +1998,54 @@ button, input, select, textarea {
   text-align: center;
 }
 
+/* 14 ter. Page artistes
+   ========================================================================== */
+.artists-list {
+  padding: 72px 0 96px;
+}
+
+.artists-list .h2 {
+  font-size: 48px;
+}
+
+.artists-list .section-head {
+  margin-bottom: 32px;
+}
+
+.artists-list .cards-3 {
+  row-gap: 56px;
+}
+
+.artist__role {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: normal;
+  color: var(--muted);
+}
+
+.artist__role + .artist__name {
+  margin-top: 6px;
+}
+
+.artist__bio {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.artist__bio + .btn {
+  margin-top: 16px;
+}
+
+.artists-list__note {
+  margin-top: 56px;
+  font-size: 14px;
+  line-height: normal;
+  color: var(--muted);
+}
+
 /* 15. Bandeau cookies
    ========================================================================== */
 .cookie {
@@ -2787,6 +2835,36 @@ button, input, select, textarea {
     padding: 20px;
     border: 1px solid var(--line);
     border-radius: 16px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .artists-list {
+    padding: 56px 0 72px;
+  }
+}
+
+@media (max-width: 760px) {
+  .artists-list {
+    padding: 32px 0;
+  }
+
+  .artists-list .h2 {
+    font-size: 38px;
+  }
+
+  .artists-list .section-head {
+    margin-bottom: 20px;
+  }
+
+  .artists-list .cards-3 {
+    row-gap: 36px;
+  }
+
+  .artists-list__note {
+    margin-top: 32px;
+    font-size: 13px;
+    line-height: 1.45;
   }
 }
 
