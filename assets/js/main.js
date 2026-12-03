@@ -4,7 +4,8 @@
    2. Bandeau de consentement aux cookies
    3. Formulaire de contact
    4. Bouton « Ajouter à mon agenda »
-   5. Page agenda : filtre par type
+   5. Filtres (pages agenda et galerie)
+   6. Visionneuse de photos (page galerie)
    ========================================================================== */
 (function () {
   'use strict';
@@ -45,10 +46,11 @@
   }
 
   /* 2. Bandeau de consentement aux cookies
-     Le choix est mémorisé dans le navigateur (localStorage, clé « tsf-cookies »).
+     Le choix est mémorisé six mois dans le navigateur (localStorage, clé « tsf-cookies »).
      Aucun outil de mesure d'audience n'est chargé tant que le visiteur n'a pas accepté.
      ------------------------------------------------------------------------ */
   var COOKIE_KEY = 'tsf-cookies';
+  var COOKIE_VALIDITY = 183 * 24 * 60 * 60 * 1000; // six mois
   var banner = document.getElementById('bandeau-cookies');
 
   function readConsent() {
@@ -57,6 +59,8 @@
       if (raw === null) return null;
       try {
         var value = JSON.parse(raw);
+        // Le choix est redemandé au bout de six mois.
+        if (value && value.date && Date.now() - Date.parse(value.date) > COOKIE_VALIDITY) return null;
         return { mesure: Boolean(value && value.mesure) };
       } catch (error) {
         return { mesure: false };
@@ -270,35 +274,37 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
 
-  /* 5. Page agenda : filtre des rendez-vous par type
+  /* 5. Filtres (pages agenda et galerie)
+     Chaque barre [data-filtres] filtre les éléments [data-type] de sa section.
      ------------------------------------------------------------------------ */
-  var filterBar = document.querySelector('[data-filtres]');
-
-  if (filterBar) {
+  document.querySelectorAll('[data-filtres]').forEach(function (filterBar) {
+    var scope = filterBar.closest('section') || document;
     var filterButtons = filterBar.querySelectorAll('[data-filtre]');
     var filterCount = filterBar.querySelector('[data-compteur]');
-    var listedEvents = document.querySelectorAll('.agenda-list [data-type]');
-    var months = document.querySelectorAll('.agenda-list .month');
-    var emptyMessage = document.querySelector('.agenda__empty');
+    var filteredItems = scope.querySelectorAll('[data-type]');
+    var groups = scope.querySelectorAll('.month');
+    var emptyMessage = scope.querySelector('[data-vide]');
+    var singular = filterBar.dataset.singulier || '';
+    var plural = filterBar.dataset.pluriel || singular;
 
     var applyFilter = function (type) {
       var visible = 0;
 
-      listedEvents.forEach(function (item) {
+      filteredItems.forEach(function (item) {
         var show = type === 'tous' || item.dataset.type === type;
         item.hidden = !show;
         if (show) visible += 1;
       });
 
-      months.forEach(function (month) {
-        month.hidden = !month.querySelector('[data-type]:not([hidden])');
+      groups.forEach(function (group) {
+        group.hidden = !group.querySelector('[data-type]:not([hidden])');
       });
 
       filterButtons.forEach(function (button) {
         button.setAttribute('aria-pressed', String(button.dataset.filtre === type));
       });
 
-      filterCount.textContent = visible + ' rendez-vous à venir';
+      if (filterCount) filterCount.textContent = visible + ' ' + (visible > 1 ? plural : singular);
       if (emptyMessage) emptyMessage.hidden = visible > 0;
     };
 
@@ -309,5 +315,67 @@
 
     filterBar.hidden = false;
     applyFilter('tous');
+  });
+
+  /* 6. Visionneuse de photos (page galerie)
+     Sans JavaScript, chaque lien ouvre simplement la photo en grand.
+     ------------------------------------------------------------------------ */
+  var lightbox = document.querySelector('[data-visionneuse]');
+
+  if (lightbox && typeof lightbox.showModal === 'function') {
+    var lightboxImage = lightbox.querySelector('img');
+    var lightboxCaption = lightbox.querySelector('[data-legende]');
+    var lightboxPosition = lightbox.querySelector('[data-position]');
+    var photos = [];
+    var currentPhoto = 0;
+    var openerLink = null;
+
+    var visiblePhotos = function () {
+      return Array.prototype.filter.call(document.querySelectorAll('[data-photo]'), function (link) {
+        return !link.closest('[hidden]');
+      });
+    };
+
+    var showPhoto = function (index) {
+      photos = visiblePhotos();
+      if (!photos.length) return;
+      currentPhoto = (index + photos.length) % photos.length;
+      var link = photos[currentPhoto];
+      var thumbnail = link.querySelector('img');
+      var caption = link.parentNode.querySelector('figcaption');
+      lightboxImage.src = link.getAttribute('href');
+      lightboxImage.alt = thumbnail ? thumbnail.alt : '';
+      lightboxCaption.textContent = caption ? caption.textContent : '';
+      lightboxPosition.textContent = (currentPhoto + 1) + ' / ' + photos.length;
+    };
+
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('[data-photo]');
+      if (!link) return;
+      event.preventDefault();
+      openerLink = link;
+      showPhoto(visiblePhotos().indexOf(link));
+      lightbox.showModal();
+    });
+
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox || event.target.closest('[data-fermer]')) {
+        lightbox.close();
+      } else if (event.target.closest('[data-precedente]')) {
+        showPhoto(currentPhoto - 1);
+      } else if (event.target.closest('[data-suivante]')) {
+        showPhoto(currentPhoto + 1);
+      }
+    });
+
+    lightbox.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+      if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+    });
+
+    lightbox.addEventListener('close', function () {
+      lightboxImage.removeAttribute('src');
+      if (openerLink) openerLink.focus();
+    });
   }
 })();

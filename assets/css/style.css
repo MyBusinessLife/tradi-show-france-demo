@@ -10,7 +10,8 @@
    06. L'association               12. Pied de page
    13. Fiche événement             14. Mentions légales
    15. Bandeau cookies             16. Adaptations tablette & mobile
-   14 bis. Page agenda · 14 ter. Page artistes (pages ajoutées après la maquette)
+   14 bis. Page agenda · 14 ter. Page artistes · 14 quater. Page galerie
+   (pages ajoutées après la maquette)
 
    Note : les quelques valeurs décimales (ex. 27.45px, 112.4px, 96.37px) sont
    volontaires. Elles calent le rendu au pixel près sur la maquette validée.
@@ -1443,6 +1444,20 @@ button, input, select, textarea {
   display: none;
 }
 
+/* Mention de réalisation */
+.credit {
+  white-space: nowrap;
+}
+
+.site-footer .credit a {
+  color: var(--lav);
+  text-decoration: underline;
+}
+
+.site-footer .credit a:hover {
+  color: #fff;
+}
+
 /* Pied de page réduit (pages intérieures) */
 .footer__mini {
   display: flex;
@@ -1990,7 +2005,8 @@ button, input, select, textarea {
   background: var(--field-line);
 }
 
-.agenda__empty {
+.agenda__empty,
+.list-empty {
   padding: 28px;
   border-radius: 20px;
   background: #fff;
@@ -2044,6 +2060,141 @@ button, input, select, textarea {
   font-size: 14px;
   line-height: normal;
   color: var(--muted);
+}
+
+/* 14 quater. Page galerie et visionneuse de photos
+   ========================================================================== */
+.gallery-page {
+  padding: 72px 0 96px;
+}
+
+.gallery-page .h2 {
+  font-size: 48px;
+}
+
+.gallery-page .section-head {
+  margin-bottom: 32px;
+}
+
+.gallery__link {
+  display: block;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.gallery__link img {
+  transition: transform 0.4s ease;
+}
+
+.gallery__link:hover img,
+.gallery__link:focus-visible img {
+  transform: scale(1.04);
+}
+
+.gallery__link:focus-visible {
+  outline-offset: -4px;
+}
+
+.gallery__item .photo-label {
+  pointer-events: none;
+}
+
+.gallery-page__note {
+  margin-top: 40px;
+  font-size: 14px;
+  line-height: normal;
+  color: var(--muted);
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(18, 19, 70, 0.94);
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: min(1100px, 100% - 160px);
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  border-radius: 16px;
+  background: #000;
+}
+
+.lightbox__caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.lightbox__caption [data-position] {
+  font-weight: 400;
+  color: var(--lav-3);
+}
+
+.lightbox__btn {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.lightbox__btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox__close {
+  top: 20px;
+  right: 20px;
+}
+
+.lightbox__prev,
+.lightbox__next {
+  top: 50%;
+  margin-top: -24px;
+}
+
+.lightbox__prev {
+  left: 20px;
+}
+
+.lightbox__next {
+  right: 20px;
 }
 
 /* 15. Bandeau cookies
@@ -2655,7 +2806,7 @@ button, input, select, textarea {
 
   .footer__compact {
     display: block;
-    padding: 28px 0 135px;
+    padding: 28px 0 111px;
     color: var(--lav-4);
     font-size: 13px;
     line-height: 24px;
@@ -2831,7 +2982,8 @@ button, input, select, textarea {
     line-height: 1.45;
   }
 
-  .agenda__empty {
+  .agenda__empty,
+  .list-empty {
     padding: 20px;
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -2865,6 +3017,72 @@ button, input, select, textarea {
     margin-top: 32px;
     font-size: 13px;
     line-height: 1.45;
+  }
+}
+
+@media (max-width: 1023px) {
+  .gallery-page {
+    padding: 56px 0 72px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gallery-page {
+    padding: 32px 0;
+  }
+
+  .gallery-page .h2 {
+    font-size: 38px;
+  }
+
+  .gallery-page .section-head {
+    margin-bottom: 20px;
+  }
+
+  /* Sur la page galerie, les photos restent sur deux colonnes */
+  .gallery-page .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gallery-page .gallery__item {
+    height: 150px;
+    border-radius: 14px;
+  }
+
+  .gallery-page .photo-label {
+    left: 8px;
+    bottom: 8px;
+    height: 22px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .gallery-page__note {
+    margin-top: 28px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .lightbox__figure {
+    max-width: calc(100% - 24px);
+  }
+
+  .lightbox__img {
+    max-height: calc(100vh - 220px);
+    border-radius: 12px;
+  }
+
+  .lightbox__prev,
+  .lightbox__next {
+    top: auto;
+    bottom: 20px;
+    margin-top: 0;
+  }
+
+  .lightbox__close {
+    top: 12px;
+    right: 12px;
   }
 }
 

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Version de démonstration : ne pas indexer -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Galerie — TRADI-SHOW FRANCE</title>
+  <meta name="description" content="La galerie de TRADI-SHOW FRANCE : concerts, répétitions et patrimoine ivoirien en images, sur scène et en coulisses.">
+  <meta name="theme-color" content="#1b1c5e">
+  <link rel="canonical" href="https://www.tradi-show-france.fr/galerie.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="TRADI-SHOW FRANCE">
+  <meta property="og:title" content="Galerie — TRADI-SHOW FRANCE">
+  <meta property="og:description" content="Concerts, répétitions et patrimoine ivoirien en images, sur scène et en coulisses.">
+  <meta property="og:image" content="https://www.tradi-show-france.fr/assets/img/logo-tradi-show-france.png">
+
+  <link rel="icon" type="image/png" href="assets/img/logo-tradi-show-france.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-tradi-show-france.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..900&display=swap" rel="stylesheet">
+  <!-- La flèche « → » ne fait pas partie du jeu de caractères par défaut : elle est chargée à part -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&text=%E2%86%92&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026120303">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- En-tête -->
+  <div class="tricolor" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="TRADI-SHOW FRANCE — accueil">
+        <img class="brand__logo" src="assets/img/logo-tradi-show-france.png" alt="" width="84" height="84">
+        <span class="brand__text">
+          <span class="brand__name">TRADI-SHOW</span>
+          <span class="brand__sub">FRANCE</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#association">L'Association</a></li>
+          <li><a class="nav__link" href="agenda.html">Agenda</a></li>
+          <li><a class="nav__link" href="artistes.html">Artistes</a></li>
+          <li><a class="nav__link" href="galerie.html" aria-current="page">Galerie</a></li>
+          <li><a class="nav__link" href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--gold" href="index.html#soutenir">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+          Faire un don
+        </a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="kente" aria-hidden="true"></div>
+
+  <main id="contenu">
+
+    <section class="page-hero" aria-labelledby="titre-page">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <ol>
+            <li><a href="index.html">Accueil</a></li><li aria-current="page">Galerie</li>
+          </ol>
+        </nav>
+        <h1 class="page-hero__title display" id="titre-page">La galerie</h1>
+        <p class="page-hero__lead">Concerts, répétitions et patrimoine : TRADI-SHOW FRANCE en images, sur scène et en coulisses.</p>
+      </div>
+    </section>
+
+    <!-- Photos -->
+    <section class="gallery-page" aria-labelledby="titre-galerie">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Galerie médias</p>
+            <h2 class="h2 display" id="titre-galerie">Sur scène &amp; en coulisses</h2>
+          </div>
+        </div>
+
+        <!-- Filtre par catégorie : affiché uniquement quand JavaScript est actif -->
+        <div class="filters" data-filtres data-singulier="photo" data-pluriel="photos" hidden>
+          <button class="filter" type="button" data-filtre="tous" aria-pressed="true">Toutes</button>
+          <button class="filter" type="button" data-filtre="concert" aria-pressed="false">Concerts</button>
+          <button class="filter" type="button" data-filtre="repetition" aria-pressed="false">Répétitions</button>
+          <button class="filter" type="button" data-filtre="patrimoine" aria-pressed="false">Patrimoine</button>
+          <p class="filters__count" data-compteur role="status" aria-live="polite"></p>
+        </div>
+
+        <!--
+          À compléter : un bloc .gallery__item par photo.
+          - data-type sert au filtre : concert, repetition ou patrimoine.
+          - Le lien pointe vers la photo en grand format, ouverte dans la visionneuse.
+          - Ajouter la classe gallery__item--contain pour une photo à afficher en entier sur fond noir.
+        -->
+        <div class="gallery">
+          <figure class="gallery__item" data-type="concert">
+            <a class="gallery__link" href="assets/img/danse-scene.jpg" data-photo>
+              <img src="assets/img/danse-scene.jpg" alt="Danseurs traditionnels sur scène, en plein air" width="1400" height="788" loading="lazy">
+            </a>
+            <figcaption class="photo-label">Concert</figcaption>
+          </figure>
+          <figure class="gallery__item" data-type="repetition">
+            <a class="gallery__link" href="assets/img/djembe.jpg" data-photo>
+              <img src="assets/img/djembe.jpg" alt="Mains d'un percussionniste jouant du djembé" width="1200" height="800" loading="lazy">
+            </a>
+            <figcaption class="photo-label">Répétition</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--contain" data-type="patrimoine">
+            <a class="gallery__link" href="assets/img/masque.jpg" data-photo>
+              <img src="assets/img/masque.jpg" alt="Masque traditionnel orné de cauris" width="700" height="875" loading="lazy">
+            </a>
+            <figcaption class="photo-label">Patrimoine</figcaption>
+          </figure>
+
+          <figure class="gallery__item" data-type="concert">
+            <a class="gallery__link" href="assets/img/zaouli.jpg" data-photo>
+              <img src="assets/img/zaouli.jpg" alt="Danseur masqué ivoirien en costume traditionnel, entouré du public" width="536" height="600" loading="lazy">
+            </a>
+            <figcaption class="photo-label">Concert</figcaption>
+          </figure>
+          <figure class="gallery__item" data-type="repetition">
+            <a class="gallery__link" href="assets/img/percussionniste.jpg" data-photo>
+              <img src="assets/img/percussionniste.jpg" alt="Percussionniste jouant d'un tambour traditionnel" width="1400" height="935" loading="lazy">
+            </a>
+            <figcaption class="photo-label">Répétition</figcaption>
+          </figure>
+          <figure class="gallery__item" data-type="patrimoine">
+            <a class="gallery__link" href="assets/img/masques-mur.jpg" data-photo>
+              <img src="assets/img/masques-mur.jpg" alt="Masques traditionnels en bois accrochés à un mur" width="1200" height="800" loading="lazy">
+            </a>
+            <figcaption class="photo-label">Patrimoine</figcaption>
+          </figure>
+
+          <figure class="gallery__item" data-type="concert">
+            <a class="gallery__link" href="assets/img/festival.jpg" data-photo>
+              <img src="assets/img/festival.jpg" alt="Danseuse en tenue traditionnelle lors d'une fête en plein air" width="1200" height="800" loading="lazy">
+            </a>
+            <figcaption class="photo-label">Concert</figcaption>
+          </figure>
+          <figure class="gallery__item" data-type="repetition">
+            <a class="gallery__link" href="assets/img/tambours.jpg" data-photo>
+              <img src="assets/img/tambours.jpg" alt="Tambours traditionnels en bois sculpté" width="1400" height="933" loading="lazy">
+            </a>
+            <figcaption class="photo-label">Répétition</figcaption>
+          </figure>
+          <figure class="gallery__item" data-type="patrimoine">
+            <a class="gallery__link" href="assets/img/danse-masques.jpg" data-photo>
+              <img src="assets/img/danse-masques.jpg" alt="Danse de masques traditionnels en costumes de fibres végétales" width="799" height="533" loading="lazy">
+            </a>
+            <figcaption class="photo-label">Patrimoine</figcaption>
+          </figure>
+        </div>
+
+        <p class="list-empty" data-vide hidden>Aucune photo dans cette catégorie pour le moment.</p>
+
+        <p class="gallery-page__note">Les textes, le logo et les visuels de l'association sont protégés et ne peuvent être reproduits sans autorisation.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Visionneuse : affiche la photo en grand au clic -->
+  <dialog class="lightbox" data-visionneuse aria-label="Photo en grand format">
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="">
+      <figcaption class="lightbox__caption"><span data-legende></span><span data-position></span></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__prev" type="button" data-precedente aria-label="Photo précédente">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="lightbox__btn lightbox__next" type="button" data-suivante aria-label="Photo suivante">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="lightbox__btn lightbox__close" type="button" data-fermer aria-label="Fermer la photo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </dialog>
+
+  <div class="kente" aria-hidden="true"></div>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer__mini">
+      <p>© TRADI-SHOW FRANCE · Association loi 1901 · RNA W941021804 · <span class="credit">Made by <a href="https://mybusinesslife.fr" target="_blank" rel="noopener">MY BUSINESS LIFE</a></span></p>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+        <li><a href="mentions-legales.html#cookies" data-cookies-ouvrir>Cookies</a></li>
+      </ul>
+    </div>
+    <div class="tricolor" aria-hidden="true"></div>
+  </footer>
+
+  <!-- Bandeau de consentement aux cookies -->
+  <section class="cookie" id="bandeau-cookies" aria-label="Gestion des cookies" hidden>
+    <p>Nous utilisons des cookies pour mesurer l'audience et améliorer votre visite. <a href="mentions-legales.html#cookies">En savoir plus</a></p>
+    <div class="cookie__options" hidden>
+      <label class="cookie__option">
+        <input type="checkbox" checked disabled>
+        <span><strong>Cookies nécessaires</strong>Indispensables au fonctionnement du site.</span>
+      </label>
+      <label class="cookie__option">
+        <input type="checkbox" data-cookies-mesure>
+        <span><strong>Mesure d'audience</strong>Statistiques de fréquentation anonymes.</span>
+      </label>
+    </div>
+    <div class="cookie__actions">
+      <button class="btn btn--soft" type="button" data-cookies-personnaliser>Personnaliser</button>
+      <button class="btn btn--indigo" type="button" data-cookies-accepter>Tout accepter</button>
+    </div>
+  </section>
+
+  <script src="assets/js/main.js?v=2026120303" defer></script>
+</body>
+</html>
